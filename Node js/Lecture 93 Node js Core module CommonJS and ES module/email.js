@@ -1,0 +1,5 @@
+function sendEmail(){}
+
+function deleteEmail(){
+    
+}
