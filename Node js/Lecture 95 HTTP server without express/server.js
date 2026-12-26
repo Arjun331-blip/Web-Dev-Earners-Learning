@@ -20,14 +20,19 @@ const server = http.createServer((req, res) => {
     // console.log("HEADERS ", req.headers);
     // console.log("URL ", req.url);
 
-    let url = req.url;
+    let {url, method} = req;
     
     if(url === "/"){
         res.end("<h1>Welcome to ecommerce website</h1>");
-    } else if(url === "/shoes"){
+    } else if(url === "/shoes" && method === "GET"){
         res.setHeader("Content-Type", "application/json");
         res.end(JSON.stringify(shoes));
-    } else if(url === "/phones"){
+    } else if(url === "/shoes" && method === "POST"){
+        req.on("data", (chuncks) => {
+            shoes.push(JSON.parse(chuncks.toString()))
+        })
+        res.end("Data is added");
+    }else if(url === "/phones"){
         res.setHeader("Content-Type", "application/json");
         res.end(JSON.stringify(phones));
     } else {
@@ -37,8 +42,8 @@ const server = http.createServer((req, res) => {
     // res.end("Hii, This is Response");
     // res.end("<h1>This is HTML</h1>")
     // res.setHeader("Content-Type", "text/plain");
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify({name: "Arjun", age: 18}));
+    // res.setHeader("Content-Type", "application/json");
+    // res.end(JSON.stringify({name: "Arjun", age: 18}));
     console.log("Request has arrived");
 });   
 
